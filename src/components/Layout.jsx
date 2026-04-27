@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../lib/utils';
+import AIAssistant from './AIAssistant';
 
 export const Navbar = () => {
   const { cartCount } = useCart();
@@ -205,6 +206,7 @@ export const Layout = ({ children }) => {
         {children}
       </main>
       <Footer />
+      <AIAssistant />
       
       <AnimatePresence>
         {showScroll && (
@@ -213,7 +215,7 @@ export const Layout = ({ children }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             onClick={scrollToTop}
-            className="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center text-blue-600 z-40 hover:bg-blue-50 transition-colors border border-slate-100"
+            className="fixed bottom-28 right-8 w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center text-indigo-600 z-40 hover:bg-slate-50 transition-colors border border-slate-100"
           >
             <ChevronUp className="w-6 h-6" />
           </motion.button>
